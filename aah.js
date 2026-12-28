@@ -1,1 +1,1 @@
-const aah = 1000.5; // changedon: fr-aah-maximum
+const aah = 1041.59; // changedon: fr-aah-maximum
