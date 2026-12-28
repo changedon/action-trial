@@ -1,1 +1,1 @@
-const deposit = 1.75; // changedon: ecb-deposit-facility-rate
+const deposit = 2.75; // changedon: ecb-deposit-facility-rate
