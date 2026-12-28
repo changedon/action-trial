@@ -1,0 +1,36 @@
+# The action as a user runs it, then what it promises: the same run twice opens nothing new, a dry run opens nothing.
+name: public-facts
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        type: boolean
+        default: false
+permissions: {}
+concurrency: public-facts
+jobs:
+  public-facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: changedon/changedon@4a82f056c8a7240a484a95055dfae10620c4ffd3
+        with:
+          pull-request: true
+          dry-run: ${{ inputs.dry-run }}
+  sarif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: npx --yes changedon@0.1.15 check --format sarif --output public-facts.sarif
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: public-facts.sarif
