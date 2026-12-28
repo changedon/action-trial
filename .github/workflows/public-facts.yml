@@ -18,7 +18,7 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: changedon/changedon@4a82f056c8a7240a484a95055dfae10620c4ffd3
+      - uses: changedon/changedon@4d5f28fd91a86a3e1a6f8c3a7983b2b64e139587
         with:
           pull-request: true
           dry-run: ${{ inputs.dry-run }}
