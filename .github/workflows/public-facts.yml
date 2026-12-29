@@ -18,9 +18,10 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: changedon/changedon@4d5f28fd91a86a3e1a6f8c3a7983b2b64e139587
+      - uses: changedon/changedon@5c39fc8e3009c774351ce6bf76678fc89d80b82c
         with:
           pull-request: true
+          agent-rules: true
           dry-run: ${{ inputs.dry-run }}
   sarif:
     runs-on: ubuntu-latest
